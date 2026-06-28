@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    />
+    <meta
+      name="description"
+      content="Raízes do Nordeste — Sabores autênticos do sertão com amor e tradição."
+    />
+    <meta name="theme-color" content="#8B2500" />
+    <title>Raízes do Nordeste</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Flaticon Uicons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css"
+    />
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Modal LGPD -->
+    <div id="lgpd-overlay">
+      <div class="lgpd-box">
+        <div class="lgpd-modal-icon"><i class="fi fi-rr-shield"></i></div>
+        <h2>Sua privacidade importa</h2>
+        <p>
+          Em conformidade com a <strong>LGPD (Lei 13.709/2018)</strong>,
+          informamos como coletamos e usamos seus dados nesta plataforma:
+        </p>
+        <ul>
+          <li>
+            Dados cadastrais para gerenciamento de pedidos e programa de
+            fidelidade
+          </li>
+          <li>Histórico de pedidos para recomendações personalizadas</li>
+          <li>Localização (opcional) para sugerir unidades próximas</li>
+          <li>
+            Você pode solicitar exclusão dos seus dados a qualquer momento em
+            Perfil → Privacidade
+          </li>
+        </ul>
+        <p>
+          Para continuar, você deve aceitar nossa
+          <a href="#">Política de Privacidade</a> e
+          <a href="#">Termos de Uso</a>.
+        </p>
+        <div class="lgpd-actions">
+          <button class="btn btn-primary btn-block" onclick="acceptLGPD()">
+            <i class="fi fi-rr-check"></i> Aceitar e continuar
+          </button>
+          <button class="btn btn-ghost btn-block" onclick="declineLGPD()">
+            Apenas essenciais (funcionalidades limitadas)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notificação toast -->
+    <div id="toast"></div>
+
+    <!-- Cabeçalho -->
+    <header id="header">
+      <div class="logo-area" onclick="navigate('home')">
+        <div class="logo-icon"><i class="fi fi-rr-cactus"></i></div>
+        <div class="logo-name">
+          Raízes do Nordeste
+          <small>Sabores do Sertão</small>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <button
+          class="hdr-btn"
+          onclick="navigate('loyalty')"
+          title="Fidelidade"
+        >
+          <i class="fi fi-rr-star"></i>
+        </button>
+        <button class="hdr-btn" onclick="openCart()" title="Carrinho">
+          <i class="fi fi-rr-shopping-cart"></i>
+          <span id="cart-badge" class="cart-badge hidden">0</span>
+        </button>
+        <button
+          class="hdr-btn"
+          id="user-btn"
+          onclick="handleUserBtn()"
+          title="Minha conta"
+        >
+          <i class="fi fi-rr-user"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar do carrinho -->
+    <div id="cart-overlay" onclick="closeCart()"></div>
+    <div id="cart-panel">
+      <div class="cart-hdr">
+        <h3><i class="fi fi-rr-shopping-cart"></i> Meu Carrinho</h3>
+        <button class="cart-close" onclick="closeCart()">
+          <i class="fi fi-rr-cross"></i>
+        </button>
+      </div>
+      <div class="cart-body" id="cart-body">
+        <div class="cart-empty">
+          <div class="cart-empty-icon"><i class="fi fi-rr-plate"></i></div>
+          <p>Seu carrinho está vazio.</p>
+          <p class="cart-empty-sub">
+            Escolha uma unidade e explore nosso cardápio!
+          </p>
+        </div>
+      </div>
+      <div class="cart-footer" id="cart-footer" style="display: none">
+        <div class="promo-area">
+          <div class="promo-row">
+            <input
+              type="text"
+              id="promo-input"
+              placeholder="CÓDIGO PROMOCIONAL"
+              maxlength="20"
+            />
+            <button onclick="applyPromo()">Aplicar</button>
+          </div>
+          <div
+            id="promo-applied"
+            class="promo-applied"
+            style="display: none"
+          ></div>
+        </div>
+        <div class="totals" id="cart-totals"></div>
+        <button class="btn btn-primary btn-block" onclick="goToPayment()">
+          Finalizar Pedido <i class="fi fi-rr-angle-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main -->
+    <main id="main">
+      <!-- Home -->
+      <div id="view-home" class="view">
+        <div class="hero">
+          <p class="hero-eyebrow">Tradição Nordestina desde 2010</p>
+          <h1>O <em>sabor</em> da raiz<br />em cada prato</h1>
+          <p>
+            Ingredientes autênticos do sertão, receitas de família e o calor do
+            Nordeste em cada garfada.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-secondary" onclick="navigate('units')">
+              Ver Cardápio <i class="fi fi-rr-book-alt"></i>
+            </button>
+            <button class="btn btn-outline-light" onclick="navigate('auth')">
+              Entrar / Cadastrar
+            </button>
+          </div>
+        </div>
+
+        <div class="home-section-hdr">
+          <div>
+            <h2>Promoções Ativas</h2>
+            <p>Aproveite antes de acabar!</p>
+          </div>
+        </div>
+        <div class="promo-strip" id="home-promos"></div>
+
+        <div class="home-section-hdr">
+          <div>
+            <h2>Nossas Unidades</h2>
+            <p>Escolha e explore o cardápio</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="navigate('units')">
+            Ver todas <i class="fi fi-rr-angle-right"></i>
+          </button>
+        </div>
+        <div class="units-teaser" id="home-units"></div>
+
+        <footer class="site-footer">
+          <p>© 2025 Raízes do Nordeste Ltda. · CNPJ 00.000.000/0001-00</p>
+          <p>
+            Dados protegidos conforme a <strong>LGPD (Lei 13.709/2018)</strong>.
+          </p>
+          <div class="footer-links">
+            <a href="#">Política de Privacidade</a>
+            <span>·</span>
+            <a href="#">Termos de Uso</a>
+            <span>·</span>
+            <a href="#">Fale Conosco</a>
+          </div>
+        </footer>
+      </div>
+
+      <!-- Auth -->
+      <div id="view-auth" class="view">
+        <div class="auth-wrap">
+          <div class="auth-logo">
+            <div class="auth-logo-icon"><i class="fi fi-rr-cactus"></i></div>
+            <h2>Bem-vindo de volta!</h2>
+            <p>
+              Entre na sua conta ou crie uma nova para aproveitar todos os
+              benefícios.
+            </p>
+          </div>
+
+          <div class="tab-group">
+            <div
+              class="tab active"
+              id="tab-login"
+              onclick="switchAuthTab('login')"
+            >
+              Entrar
+            </div>
+            <div
+              class="tab"
+              id="tab-register"
+              onclick="switchAuthTab('register')"
+            >
+              Criar conta
+            </div>
+          </div>
+
+          <!-- Login -->
+          <div id="panel-login" class="auth-panel active">
+            <div class="form-group">
+              <label class="form-label">E-mail</label>
+              <input
+                type="email"
+                id="login-email"
+                class="form-input"
+                placeholder="seu@email.com"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Senha</label>
+              <div class="input-wrap">
+                <input
+                  type="password"
+                  id="login-pass"
+                  class="form-input"
+                  placeholder="••••••••"
+                />
+                <button
+                  class="input-eye"
+                  onclick="togglePass('login-pass', this)"
+                  type="button"
+                >
+                  <i class="fi fi-rr-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="forgot-link"><a href="#">Esqueceu a senha?</a></div>
+            <button class="btn btn-primary btn-block" onclick="doLogin()">
+              Entrar <i class="fi fi-rr-angle-right"></i>
+            </button>
+          </div>
+
+          <!-- Cadastro -->
+          <div id="panel-register" class="auth-panel">
+            <div class="form-group">
+              <label class="form-label">Nome completo</label>
+              <input
+                type="text"
+                id="reg-name"
+                class="form-input"
+                placeholder="João da Silva"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">E-mail</label>
+              <input
+                type="email"
+                id="reg-email"
+                class="form-input"
+                placeholder="seu@email.com"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Telefone / WhatsApp</label>
+              <input
+                type="tel"
+                id="reg-phone"
+                class="form-input"
+                placeholder="(85) 99999-0000"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Senha</label>
+              <div class="input-wrap">
+                <input
+                  type="password"
+                  id="reg-pass"
+                  class="form-input"
+                  placeholder="Mínimo 8 caracteres"
+                />
+                <button
+                  class="input-eye"
+                  onclick="togglePass('reg-pass', this)"
+                  type="button"
+                >
+                  <i class="fi fi-rr-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Confirmar senha</label>
+              <input
+                type="password"
+                id="reg-pass2"
+                class="form-input"
+                placeholder="Repita a senha"
+              />
+            </div>
+
+            <!-- LGPD -->
+            <div class="lgpd-consent-card">
+              <div class="lgpd-consent-hdr">
+                <div class="lgpd-consent-hdr-icon">
+                  <i class="fi fi-rr-shield"></i>
+                </div>
+                <div class="lgpd-consent-hdr-text">
+                  <strong>Consentimento de Privacidade</strong>
+                  <span>LGPD — Lei 13.709/2018</span>
+                </div>
+                <span class="lgpd-law-badge">Obrigatório</span>
+              </div>
+              <p class="lgpd-consent-body-text">
+                Seus dados pessoais são coletados para:
+                <strong>gerenciamento de conta</strong>,
+                <strong>processamento de pedidos</strong> e participação no
+                <strong>programa de fidelidade</strong>. Você tem direito ao
+                acesso, correção, exclusão e portabilidade dos seus dados.
+              </p>
+              <a href="#" class="lgpd-read-link">
+                <i class="fi fi-rr-file-alt"></i> Ler a Política de Privacidade
+                completa
+              </a>
+
+              <label class="lgpd-accept-row" id="lgpd-accept-row">
+                <input
+                  type="checkbox"
+                  id="reg-lgpd"
+                  onchange="onLGPDChange()"
+                />
+                <div class="lgpd-custom-checkbox">
+                  <i class="fi fi-rr-check"></i>
+                </div>
+                <span
+                  >Li e aceito a <a href="#">Política de Privacidade</a> e os
+                  <a href="#">Termos de Uso</a>
+                  <strong>(obrigatório)</strong></span
+                >
+              </label>
+
+              <label class="checkbox-row mt-10">
+                <input type="checkbox" id="reg-marketing" />
+                <span
+                  >Desejo receber promoções por e-mail e WhatsApp
+                  <em>(opcional)</em></span
+                >
+              </label>
+            </div>
+
+            <button
+              class="btn btn-primary btn-block mt-14"
+              id="register-btn"
+              onclick="doRegister()"
+              disabled
+            >
+              <i class="fi fi-rr-lock" id="register-btn-icon"></i>
+              <span id="register-btn-text"
+                >Aceite os termos para continuar</span
+              >
+            </button>
+            <p class="register-welcome-note">
+              Ao criar sua conta você ganha <strong>50 pontos</strong> de
+              boas-vindas no Programa Fidelidade!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escolher unidade -->
+      <div id="view-units" class="view">
+        <div class="section-hd">
+          <h2><i class="fi fi-rr-map-marker"></i> Escolha uma Unidade</h2>
+          <p>Cada unidade tem cardápio e especialidades próprias</p>
+        </div>
+        <div class="units-grid" id="units-grid"></div>
+      </div>
+
+      <!-- Cardápio -->
+      <div id="view-menu" class="view">
+        <div class="menu-unit-hdr">
+          <button class="back-btn" onclick="navigate('units')">
+            <i class="fi fi-rr-angle-left"></i>
+          </button>
+          <div class="mu-info">
+            <h3 id="menu-unit-name">Unidade</h3>
+            <p id="menu-unit-hours">Horário</p>
+          </div>
+        </div>
+        <div class="cat-tabs" id="cat-tabs"></div>
+        <div id="menu-content"></div>
+      </div>
+
+      <!-- Pagamento -->
+      <div id="view-payment" class="view">
+        <div class="payment-wrap">
+          <h2 class="section-title">
+            <i class="fi fi-rr-receipt"></i> Resumo do Pedido
+          </h2>
+          <div id="pay-order-summary"></div>
+
+          <h2 class="section-title mt-16">
+            <i class="fi fi-rr-gift"></i> Cupom Promocional
+          </h2>
+          <div class="promo-area-standalone">
+            <div class="promo-row">
+              <input
+                type="text"
+                id="pay-promo-input"
+                placeholder="CÓDIGO PROMOCIONAL"
+                maxlength="20"
+              />
+              <button onclick="applyPromoPayment()">Aplicar</button>
+            </div>
+            <div
+              id="pay-promo-applied"
+              class="promo-applied"
+              style="display: none"
+            ></div>
+          </div>
+
+          <h2 class="section-title mt-16">
+            <i class="fi fi-rr-credit-card"></i> Forma de Pagamento
+          </h2>
+          <p class="payment-ext-note">
+            <i class="fi fi-rr-triangle-warning"></i>
+            O pagamento será processado por plataforma externa segura (PCI DSS).
+          </p>
+          <div class="payment-methods">
+            <div
+              class="pmethod selected"
+              onclick="selectPayment('pix')"
+              id="pm-pix"
+            >
+              <div class="pm-icon-wrap"><i class="fi fi-rr-mobile"></i></div>
+              <div class="pm-info">
+                <h4>PIX</h4>
+                <p>Aprovação instantânea · 5% de desconto</p>
+              </div>
+              <div class="pm-check"><i class="fi fi-rr-check"></i></div>
+            </div>
+            <div class="pmethod" onclick="selectPayment('card')" id="pm-card">
+              <div class="pm-icon-wrap">
+                <i class="fi fi-rr-credit-card"></i>
+              </div>
+              <div class="pm-info">
+                <h4>Cartão de Crédito / Débito</h4>
+                <p>Até 3x sem juros</p>
+              </div>
+              <div class="pm-check"><i class="fi fi-rr-check"></i></div>
+            </div>
+            <div
+              class="pmethod"
+              onclick="selectPayment('wallet')"
+              id="pm-wallet"
+            >
+              <div class="pm-icon-wrap"><i class="fi fi-rr-wallet"></i></div>
+              <div class="pm-info">
+                <h4>Carteira Digital</h4>
+                <p>PicPay · Mercado Pago · PagBank</p>
+              </div>
+              <div class="pm-check"><i class="fi fi-rr-check"></i></div>
+            </div>
+            <div class="pmethod" onclick="selectPayment('cash')" id="pm-cash">
+              <div class="pm-icon-wrap">
+                <i class="fi fi-rr-money-bill"></i>
+              </div>
+              <div class="pm-info">
+                <h4>Dinheiro (balcão)</h4>
+                <p>Retire e pague na unidade</p>
+              </div>
+              <div class="pm-check"><i class="fi fi-rr-check"></i></div>
+            </div>
+          </div>
+          <div id="pix-detail" class="pix-detail" style="display: none">
+            <p>
+              <i class="fi fi-rr-mobile"></i>
+              <strong>Chave PIX gerada!</strong> Copie o código abaixo:
+            </p>
+            <div class="pix-code">
+              00020126580014BR.GOV.BCB.PIX0136raizesdono...RAIZESNORDESTE25D8E5
+            </div>
+            <p class="pix-note">
+              Válido por 30 minutos · QR Code disponível no app do seu banco
+            </p>
+          </div>
+
+          <div class="total-payment" id="pay-totals"></div>
+          <div class="points-earn">
+            <i class="fi fi-sr-star"></i>
+            Você ganhará <strong id="pts-earn-val">0 pontos</strong> com este
+            pedido!
+          </div>
+
+          <button class="btn btn-success btn-block" onclick="placeOrder()">
+            <i class="fi fi-rr-check"></i> Confirmar Pedido
+          </button>
+          <button
+            class="btn btn-ghost btn-block mt-8 btn-muted"
+            onclick="navigate('menu')"
+          >
+            <i class="fi fi-rr-angle-left"></i> Voltar ao cardápio
+          </button>
+        </div>
+      </div>
+
+      <!-- Status do Pedido -->
+      <div id="view-status" class="view">
+        <div class="status-wrap" id="status-content">
+          <div class="auth-guard">
+            <div class="auth-guard-icon"><i class="fi fi-rr-box-alt"></i></div>
+            <h3>Nenhum pedido ativo</h3>
+            <p>Faça um pedido para acompanhar o status aqui em tempo real.</p>
+            <button class="btn btn-primary" onclick="navigate('units')">
+              Fazer Pedido
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fidelidade -->
+      <div id="view-loyalty" class="view">
+        <div class="loyalty-wrap" id="loyalty-content"></div>
+      </div>
+
+      <!-- Perfil -->
+      <div id="view-profile" class="view">
+        <div class="profile-wrap" id="profile-content"></div>
+      </div>
+    </main>
+
+    <!-- Nav -->
+    <nav id="bottom-nav">
+      <div class="nav-item active" id="nav-home" onclick="navigate('home')">
+        <span class="nav-icon"><i class="fi fi-rr-home"></i></span>
+        <span class="nav-label">Início</span>
+      </div>
+      <div class="nav-item" id="nav-units" onclick="navigate('units')">
+        <span class="nav-icon"><i class="fi fi-rr-map-marker"></i></span>
+        <span class="nav-label">Unidades</span>
+      </div>
+      <div class="nav-item nav-cart-wrap" id="nav-cart" onclick="openCart()">
+        <span class="nav-icon"><i class="fi fi-rr-shopping-cart"></i></span>
+        <span class="nav-label">Carrinho</span>
+        <span id="nav-cart-badge" class="cart-badge hidden">0</span>
+      </div>
+      <div class="nav-item" id="nav-loyalty" onclick="navigate('loyalty')">
+        <span class="nav-icon"><i class="fi fi-rr-star"></i></span>
+        <span class="nav-label">Fidelidade</span>
+      </div>
+      <div class="nav-item" id="nav-profile" onclick="handleUserBtn()">
+        <span class="nav-icon"><i class="fi fi-rr-user"></i></span>
+        <span class="nav-label">Perfil</span>
+      </div>
+    </nav>
+
+    <script src="script.js"></script>
+  </body>
+</html>
